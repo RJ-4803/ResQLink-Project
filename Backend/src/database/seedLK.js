@@ -34,6 +34,10 @@ async function seedLK() {
     user:     process.env.DB_USER     || 'root',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME     || 'resqlink',
+    port:     process.env.DB_PORT || 3306,
+  ssl: {
+    rejectUnauthorized: false
+  },
   });
 
   try {
