@@ -17,6 +17,10 @@ async function initDb() {
     host:     DB_HOST,
     user:     DB_USER,
     password: DB_PASSWORD,
+    port:     process.env.DB_PORT || 3306,
+  ssl: {
+    rejectUnauthorized: false
+  },
   });
 
   try {
