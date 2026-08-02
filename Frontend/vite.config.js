@@ -17,13 +17,13 @@ export default defineConfig(({ mode }) => {
 
       proxy: {
         '/api': {
-          target: env.VITE_API_URL || 'http://localhost:5000',
+          target: "resqlink-project-production.up.railway.app",
           changeOrigin: true,
           secure: false
         },
 
         '/uploads': {
-          target: env.VITE_API_URL || 'http://localhost:5000',
+          target: "resqlink-project-production.up.railway.app",
           changeOrigin: true,
           secure: false
         }
