@@ -83,7 +83,7 @@ const handleSignup = async (req, res) => {
 
   try {
     const [existing] = await db.query(
-      'SELECT id FROM users WHERE LOWER(username) = ? OR (email IS NOT NULL AND email != "" AND LOWER(email) = ?)',
+      "SELECT id FROM users WHERE LOWER(username) = ? OR (email IS NOT NULL AND email != '' AND LOWER(email) = ?)",
       [username.toLowerCase(), username.toLowerCase()]
     );
     if (existing.length > 0) {
