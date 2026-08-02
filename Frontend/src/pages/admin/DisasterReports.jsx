@@ -111,7 +111,7 @@ export default function DisasterReports({ isDarkMode, onReportsUpdated }) {
     try {
       setLoading(true);
       const token = localStorage.getItem("token");
-      const res = await axios.get("http://localhost:5000/api/disasters/admin/reports", {
+      const res = await axios.get("/api/disasters/admin/reports", {
         headers: { Authorization: `Bearer ${token}` }
       });
       setReports(res.data.data || []);
@@ -153,7 +153,7 @@ export default function DisasterReports({ isDarkMode, onReportsUpdated }) {
         payload.priority = announceData.priority;
       }
 
-      await axios.put(`http://localhost:5000/api/disasters/admin/report/${id}/status`, payload, {
+      await axios.put(`/api/disasters/admin/report/${id}/status`, payload, {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -268,11 +268,15 @@ export default function DisasterReports({ isDarkMode, onReportsUpdated }) {
                     Attached Evidence
                   </label>
                   <div className="flex gap-2 flex-wrap">
-                    {selectedReport.media_url.split(',').map((url, idx) => (
-                      <a key={idx} href={`http://localhost:5000${url}`} target="_blank" rel="noopener noreferrer">
-                        <img src={`http://localhost:5000${url}`} alt={`Evidence ${idx+1}`} className="w-20 h-20 object-cover rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer hover:opacity-80 transition-opacity shadow-sm" />
-                      </a>
-                    ))}
+                    {selectedReport.media_url.split(',').map((url, idx) => {
+                      const backendUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+                      const fullMediaUrl = `${backendUrl}${url.startsWith("/") ? "" : "/"}${url}`;
+                      return (
+                        <a key={idx} href={fullMediaUrl} target="_blank" rel="noopener noreferrer">
+                          <img src={fullMediaUrl} alt={`Evidence ${idx+1}`} className="w-20 h-20 object-cover rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer hover:opacity-80 transition-opacity shadow-sm" />
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               )}

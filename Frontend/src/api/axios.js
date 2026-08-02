@@ -1,8 +1,13 @@
 // frontend/src/api/axios.js
 import axios from 'axios';
 
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+// Set global axios baseURL so all direct axios calls target the backend directly
+axios.defaults.baseURL = BASE_URL;
+
 const api = axios.create({
-    baseURL: "resqlink-project-production.up.railway.app",
+    baseURL: BASE_URL,
     timeout: 15000,
     headers: { 'Content-Type': 'application/json' },
 });

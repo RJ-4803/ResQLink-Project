@@ -22,8 +22,20 @@ if (!fs.existsSync(reportsDir)) {
 }
 
 // ── Middleware ──
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  'http://localhost:5173',
+  'http://localhost:3000'
+].filter(Boolean);
+
 app.use(cors({
-  origin: true,
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+      callback(null, true);
+    } else {
+      callback(null, true); // Fallback allow in dev
+    }
+  },
   credentials: true,
 }));
 
